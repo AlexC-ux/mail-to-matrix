@@ -202,7 +202,7 @@ async function main() {
     // проверка подключения
     await emailClient.listEmails();
     console.log('Email checked and working')
-    await sendMessage(`${new Date().toUTCString()} запуск сервера mail-to-matrix`);
+    await sendMessage(`${new Date().toLocaleString()} запуск сервера mail-to-matrix`);
     console.log('Matrix checked and working')
     // интервал проверки писем
     setInterval(checkNewEmails, receiveInterval);

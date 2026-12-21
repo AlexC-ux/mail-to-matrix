@@ -39,7 +39,8 @@ export interface EmailMessage {
   from: string;
   to: string;
   body: string;
-  date: string;
+  date: Date;
+  localDate: string;
   unread: boolean;
 }
 
@@ -188,7 +189,7 @@ export class EmailClient {
                       from: parsed.from ? this.formatAddress(parsed.from) : "",
                       to: parsed.to ? this.formatAddressList(parsed.to) : "",
                       body: (parsed.text || parsed.html || "").substring(0, 10000),
-                      date: date,
+                      date,
                       localDate: date.toLocaleString(),
                       unread: true,
                     });
