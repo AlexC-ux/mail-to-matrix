@@ -181,13 +181,15 @@ export class EmailClient {
                     const buffer = await this.fetchSingleMessage(imap, uid);
                     const parsed = await simpleParser(buffer) as ParsedMail;
                     console.log(`Parsed message uid=${uid} subject="${parsed.subject || ""}"`);
+                    const date = parsed.date ? new Date(parsed.date) : new Date()
                     messages.push({
                       id: uid.toString(),
                       subject: parsed.subject || "",
                       from: parsed.from ? this.formatAddress(parsed.from) : "",
                       to: parsed.to ? this.formatAddressList(parsed.to) : "",
                       body: (parsed.text || parsed.html || "").substring(0, 10000),
-                      date: parsed.date ? new Date(parsed.date).toUTCString() : new Date().toUTCString(),
+                      date: date,
+                      localDate: date.toLocaleString(),
                       unread: true,
                     });
                   } catch (err) {
