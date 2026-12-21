@@ -14,6 +14,8 @@ const receiveInterval = parseInt(process.env.EMAIL_RECV_INTERVAL_MS ?? "15000");
 console.log({ receiveInterval })
 const emailFilter = process.env.EMAIL_FILTER;
 
+const dateLocale = process.env.DATE_LOCALE || 'ru-RU';
+
 
 const matrixServerUrl = process.env.MATRIX_SERVER_URL;
 const matrixAccessToken = process.env.MATRIX_ACCESS_TOKEN;
@@ -182,7 +184,7 @@ async function checkNewEmails(): Promise<void> {
     }
     for (const roomId of routingRooms) {
       try {
-        await sendMessage([`<hr>🕐<i> ${(emailMessage.localDate)}</i><br>📨<i> ${emailMessage.from.replace(/[<>]/g, '')}</i><br><b>${(emailMessage.subject || '').replace(/\\n/g, '<br>')}</b>`,
+        await sendMessage([`<hr>🕐<i> ${emailMessage.date.toLocaleString(dateLocale)}</i><br>📨<i> ${emailMessage.from.replace(/[<>]/g, '')}</i><br><b>${(emailMessage.subject || '').replace(/\\n/g, '<br>')}</b>`,
           '<br>',
         `${emailMessage.body.replace(/$/gm, '<br/>')}`].join('\n'),
           undefined,
@@ -202,7 +204,7 @@ async function main() {
     // проверка подключения
     await emailClient.listEmails();
     console.log('Email checked and working')
-    await sendMessage(`${new Date().toLocaleString()} запуск сервера mail-to-matrix`);
+    await sendMessage(`${new Date().toLocaleString(dateLocale)} запуск сервера mail-to-matrix`);
     console.log('Matrix checked and working')
     // интервал проверки писем
     setInterval(checkNewEmails, receiveInterval);
