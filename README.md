@@ -122,7 +122,7 @@ docker run -v ./.env:/.env:ro alexxcux/mail-to-matrix:latest
 
 Пример полной команды:
 ```bash
-docker run -d --restart unless-stopped -v ./.env:/.env:ro alexxcux/mail-to-matrix:latest
+docker run -d --name mail-to-matrix --restart unless-stopped -v ./.env:/.env:ro -v ./.routing.json:/.routing.json:ro alexxcux/mail-to-matrix:latest
 ```
 
 ---
