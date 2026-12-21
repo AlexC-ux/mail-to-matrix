@@ -182,7 +182,7 @@ async function checkNewEmails(): Promise<void> {
     }
     for (const roomId of routingRooms) {
       try {
-        await sendMessage([`<hr>🕐<i> ${(emailMessage.date)}</i><br>📨<i> ${emailMessage.from.replace(/[<>]/g, '')}</i><br><b>${(emailMessage.subject || '').replace(/\\n/g, '<br>')}</b>`,
+        await sendMessage([`<hr>🕐<i> ${(emailMessage.localDate)}</i><br>📨<i> ${emailMessage.from.replace(/[<>]/g, '')}</i><br><b>${(emailMessage.subject || '').replace(/\\n/g, '<br>')}</b>`,
           '<br>',
         `${emailMessage.body.replace(/$/gm, '<br/>')}`].join('\n'),
           undefined,
